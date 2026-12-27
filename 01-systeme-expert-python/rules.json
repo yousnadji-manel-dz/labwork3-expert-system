@@ -1,0 +1,164 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "if": ["cat=Démarrage / alimentation", "q1=true", "q2=true"],
+      "then": ["cause_group=power_critical", "diag=power_0"],
+      "result": {
+        "titre": "Possible panne d'alimentation",
+        "cause": "Alimentation, câble, batterie ou prise défectueuse.",
+        "solution": "Vérifiez la prise et le câble. Sur un portable, vérifiez le chargeur. Si le problème persiste, faites contrôler l'alimentation."
+      }
+    },
+    {
+      "id": "R2",
+      "if": ["cat=Démarrage / alimentation", "q1=true", "q2=false"],
+      "then": ["cause_group=power_supply", "diag=power_0"],
+      "result": {
+        "titre": "Possible panne d'alimentation",
+        "cause": "Alimentation, câble, batterie ou prise défectueuse.",
+        "solution": "Vérifiez la prise et le câble. Sur un portable, vérifiez le chargeur. Si le problème persiste, faites contrôler l'alimentation."
+      }
+    },
+    {
+      "id": "R3",
+      "if": ["cat=Démarrage / alimentation", "q1=false", "q2=true"],
+      "then": ["cause_group=boot_failure", "diag=power_1"],
+      "result": {
+        "titre": "Échec du démarrage système",
+        "cause": "Fichiers système endommagés ou disque de démarrage inaccessible.",
+        "solution": "Essayez les options de réparation du démarrage de Windows et vérifiez le disque."
+      }
+    },
+    {
+      "id": "R4",
+      "if": ["cat=Démarrage / alimentation", "q1=false", "q2=false"],
+      "then": ["diag=power_general"],
+      "result": {
+        "titre": "Problème de démarrage à identifier",
+        "cause": "Le symptôme ne permet pas de déterminer une cause unique.",
+        "solution": "Observez les voyants, les messages affichés et les sons au démarrage. Faites vérifier le matériel si nécessaire."
+      }
+    },
+    {
+      "id": "R5",
+      "if": ["cat=Affichage", "q1=true"],
+      "then": ["cause_group=display_link", "diag=display_0"],
+      "result": {
+        "titre": "Possible problème d'écran ou de connexion",
+        "cause": "Écran, câble vidéo ou rétroéclairage défectueux.",
+        "solution": "Vérifiez les connexions et essayez un écran externe si possible."
+      }
+    },
+    {
+      "id": "R6",
+      "if": ["cat=Affichage", "q1=false", "q2=true"],
+      "then": ["cause_group=gpu_issue", "diag=display_1"],
+      "result": {
+        "titre": "Anomalie graphique",
+        "cause": "Pilote graphique, écran ou carte graphique.",
+        "solution": "Redémarrez l'ordinateur et mettez à jour le pilote graphique depuis une source officielle."
+      }
+    },
+    {
+      "id": "R7",
+      "if": ["cat=Affichage", "q1=false", "q2=false"],
+      "then": ["diag=display_general"],
+      "result": {
+        "titre": "Problème d'affichage non déterminé",
+        "cause": "Plusieurs causes matérielles ou logicielles sont possibles.",
+        "solution": "Vérifiez les câbles, les paramètres d'affichage et le fonctionnement sur un autre écran."
+      }
+    },
+    {
+      "id": "R8",
+      "if": ["cat=Lenteur", "q1=true"],
+      "then": ["cause_group=system_saturation", "diag=slow_0"],
+      "result": {
+        "titre": "Ressources système saturées",
+        "cause": "Mémoire insuffisante, disque occupé ou applications en arrière-plan.",
+        "solution": "Fermez les applications inutiles et vérifiez l'utilisation des ressources dans le Gestionnaire des tâches."
+      }
+    },
+    {
+      "id": "R9",
+      "if": ["cat=Lenteur", "q1=false", "q2=true"],
+      "then": ["cause_group=app_overload", "diag=slow_1"],
+      "result": {
+        "titre": "Charge excessive des applications",
+        "cause": "Trop de programmes simultanés ou applications gourmandes.",
+        "solution": "Limitez les applications au démarrage et fermez les logiciels inutilisés."
+      }
+    },
+    {
+      "id": "R10",
+      "if": ["cat=Lenteur", "q1=false", "q2=false"],
+      "then": ["diag=slow_general"],
+      "result": {
+        "titre": "Ralentissement général",
+        "cause": "Stockage presque plein, logiciels ou ressources système.",
+        "solution": "Libérez de l'espace disque, vérifiez les mises à jour et analysez le système avec un antivirus fiable."
+      }
+    },
+    {
+      "id": "R11",
+      "if": ["cat=Surchauffe", "q1=true"],
+      "then": ["cause_group=cooling_issue", "diag=heat_0"],
+      "result": {
+        "titre": "Refroidissement insuffisant",
+        "cause": "Aérations obstruées, poussière ou ventilation insuffisante.",
+        "solution": "Placez l'ordinateur sur une surface dure, dégagez les aérations et faites nettoyer le système si nécessaire."
+      }
+    },
+    {
+      "id": "R12",
+      "if": ["cat=Surchauffe", "q1=false", "q2=true"],
+      "then": ["cause_group=thermal_protection", "diag=heat_1"],
+      "result": {
+        "titre": "Protection thermique activée",
+        "cause": "Température élevée pouvant provoquer ralentissement ou arrêt de protection.",
+        "solution": "Laissez refroidir l'appareil, vérifiez la ventilation et consultez un technicien si le phénomène persiste."
+      }
+    },
+    {
+      "id": "R13",
+      "if": ["cat=Surchauffe", "q1=false", "q2=false"],
+      "then": ["diag=heat_general"],
+      "result": {
+        "titre": "Température anormale possible",
+        "cause": "La ventilation ou la charge processeur peut être en cause.",
+        "solution": "Surveillez la température avec un outil fiable et vérifiez les aérations."
+      }
+    },
+    {
+      "id": "R14",
+      "if": ["cat=Réseau", "q1=true"],
+      "then": ["cause_group=internet_down", "diag=network_0"],
+      "result": {
+        "titre": "Problème de connexion Internet",
+        "cause": "Routeur, fournisseur Internet ou configuration réseau.",
+        "solution": "Vérifiez le routeur, testez un autre appareil et relancez la connexion."
+      }
+    },
+    {
+      "id": "R15",
+      "if": ["cat=Réseau", "q1=false", "q2=true"],
+      "then": ["cause_group=unstable_link", "diag=network_1"],
+      "result": {
+        "titre": "Connexion réseau instable",
+        "cause": "Signal faible, interférences ou pilote réseau.",
+        "solution": "Rapprochez-vous du routeur et vérifiez les pilotes et paramètres réseau."
+      }
+    },
+    {
+      "id": "R16",
+      "if": ["cat=Réseau", "q1=false", "q2=false"],
+      "then": ["diag=network_general"],
+      "result": {
+        "titre": "Problème réseau non déterminé",
+        "cause": "La connexion locale ou Internet peut être en cause.",
+        "solution": "Testez un autre réseau et utilisez l'utilitaire de résolution des problèmes réseau."
+      }
+    }
+  ]
+}
